@@ -31,7 +31,10 @@
 \maketitle
 \begin{abstract}
 Let $\mu$ be the smallest size of a maximal member of a finite hereditary family.
-If $\mu\ge\lceil449r/160\rceil$, every maximum-weight intersecting family on levels of maximum rank $r$ is a full star, for arbitrary positive weights on the admitted levels. The proof counts pairs of deletions that leave a transversal and uses a fractional binomial moment. At rank four the strict conclusion holds for $\mu\ge9$, using a reported bound for intersecting four-graphs of covering number four. At $\mu=8$ a violation must have covering number three, at most 235 members, and a realization on at most 141 vertices. We also give projective trace inequalities and identify graph classes for which the projective packing number or the Lov\'asz theta number equals the largest star.
+If $\mu\ge\lceil549r/200\rceil$, every maximum-weight intersecting family on levels of maximum rank $r$ is a full star, for arbitrary positive weights on the admitted levels; for $r\ge200{,}000$ the threshold improves to $\lceil343r/125\rceil$.
+The proof first develops a two-deletion cover bound reaching $\lceil449r/160\rceil$, locates the exact transition of arbitrary-depth single-deletion scalar budgets inside $[441/160,1103/400]$, and breaks past that barrier by comparing hereditary levels sharply with lexicographic segments of a finite simplex, deleting a second vertex to control coordinate influences, and strengthening the biased Fourier growth inequality via a negative-correlation coupling on pivotal events.
+At rank five the strict weighted star theorem holds for $\mu\ge13$, covering number five is excluded at $\mu=12$, and we establish $234\le m(5)\le1506$ together with host-overlap and small-support trace bounds at $\mu\in\{10,11,12\}$.
+At rank four the strict conclusion holds for $\mu\ge9$, while any strict violation at $\mu=8$ has covering number three, at most $235$ members, and a pure realization on at most $141$ vertices. We also give projective trace inequalities and identify graph classes for which the projective packing number or the Lov\'asz theta number equals the largest star.
 \end{abstract}
 
 \section{Introduction}
@@ -42,16 +45,24 @@ In a simplex with at least $2r$ vertices, Erd\H{o}s, Ko and Rado~\cite{ekr} boun
 Yongjiang Wu proved the single-rank theorem for $\mu\ge3r$~\cite[Theorem~1.2]{wu}. An earlier mixed-level bound of Peng and Wu gives strictness at $(2+\sqrt2)r$ for ordinary cardinalities~\cite{linear}.
 
 \begin{theorem}[Weighted star theorem]\label{th:main}
-Let $r\ge1$, let $\varnothing\ne J\subseteq\{1,\ldots,r\}$ with $\max J=r$, and give rank $\ell\in J$ weight $\lambda_\ell>0$. If $\mu(\D)\ge\lceil449r/160\rceil$, every maximum-weight intersecting subfamily of $\mathcal F=\bigcup_{\ell\in J}\D^{(\ell)}$ equals a full star of maximum weight. Every family with no common vertex has strictly smaller weight.
+Let $r\ge1$, let $\varnothing\ne J\subseteq\{1,\ldots,r\}$ with $\max J=r$, and give rank $\ell\in J$ weight $\lambda_\ell>0$. If
+\[
+ \mu(\D)\ge\lceil549r/200\rceil,
+\]
+every maximum-weight intersecting subfamily of $\mathcal F=\bigcup_{\ell\in J}\D^{(\ell)}$ equals a full star of maximum weight, and every family with no common vertex has strictly smaller weight. For every $r\ge200{,}000$, the same conclusion holds under $\mu(\D)\ge\lceil343r/125\rceil$.
 \end{theorem}
 
 A different difficulty appears with rank weights. The vertex giving the largest star may vary with the rank, while the weighted comparison must use one vertex. We sum the auxiliary cube weights before optimizing over the centre.
 
-In particular the theorem holds for independent $r$-sets of every finite graph with $\mu(G)\ge\lceil2.80625r\rceil$. There is also a simultaneous conclusion for a fixed intersecting family $\I$. Some probability vector $p$ on the ground satisfies
+In particular Theorem~\ref{th:main} holds for independent $r$-sets of every finite graph with $\mu(G)\ge\lceil2.745r\rceil$ (and $\mu(G)\ge\lceil2.744r\rceil$ for $r\ge200{,}000$). There is also a simultaneous conclusion for a fixed intersecting family $\I$. Some probability vector $p$ on the ground satisfies
 \begin{equation}\label{eq:center}
  |\I\cap\D^{(\ell)}|\le\sum_xp_x|\D^{(\ell)}_x| \qquad (1\le\ell\le r).
 \end{equation}
 Indeed the convex hull of the star count vectors minus the nonnegative orthant is closed. A strict separating functional would have nonnegative coefficients. Applying Theorem~\ref{th:main} to its positive coordinates, with their own maximum rank, rules out separation.
+
+\begin{theorem}[Rank five]\label{th:five}
+For $\max J=5$ and arbitrary positive rank weights, every maximum-weight intersecting subfamily of $\bigcup_{\ell\in J}\D^{(\ell)}$ is a full maximum-weight star whenever $\mu(\D)\ge13$. On the uniform fifth level at $\mu(\D)\ge12$, any noncentred global maximum has covering number three or four and has at least $49$ distinct ambient four-covers through each most popular selected vertex; at covering number four, their exterior triples admit no two-point transversal. Moreover, the largest intersecting $5$-uniform family of covering number five satisfies $234\le m(5)\le1506$, and explicit host-overlap and small-support trace bounds hold at $\mu\in\{10,11,12\}$.
+\end{theorem}
 
 \begin{theorem}[Rank four]\label{th:four}
 For $\max J=4$ the conclusion of Theorem~\ref{th:main} holds whenever $\mu\ge9$. At $\mu=8$ the weak weighted inequality follows from the uniform weak inequality on the same host. Any uniform violation satisfies
@@ -60,7 +71,7 @@ For $\max J=4$ the conclusion of Theorem~\ref{th:main} holds whenever $\mu\ge9$.
 \]
 There is then a realization of a violation on at most 141 labels in which every facet has size eight. On the eight-point simplex all uniform extremizers choose precisely one member of each complementary pair of four-sets.
 \end{theorem}
-The covering-number-four case in both assertions uses the external estimate $m(4)\le64$, reported in \cite[(1.4)]{lfw} and \cite{fwyz}. The latter attributes it to forthcoming work of Frankl and Wang. Section~\ref{sec:four} identifies precisely where this bound enters.
+The covering-number-four case in Theorem~\ref{th:four} uses the external estimate $m(4)\le64$, reported in \cite[(1.4)]{lfw} and \cite{fwyz}, which attributes it to forthcoming work of Frankl and Wang. Section~\ref{sec:four} identifies precisely where this bound enters. In a separate companion paper~\cite{rankfour}, we supply a self-contained proof of $m(4)\le64$ and settle the remaining rank-four endpoint at $\mu=8$ completely.
 
 For a finite family the disjointness graph joins two disjoint members. Its projective packing number $\proj$ is the supremum of $\sum_A\dim V_A/d$ over subspaces $V_A\subseteq\mathbb C^d$, $d\ge1$, orthogonal for disjoint members. Write $\vartheta$ for the Lov\'asz theta number and $\vartheta'$ for Schrijver's entrywise-nonnegative primal variant. A flag complex is the family of cliques of its compatibility graph, or equivalently of independent sets of its conflict graph.
 
@@ -122,9 +133,13 @@ Put $h(Z)=1_{F^\uparrow}(Z)-1_{F^\uparrow}(Z^c)$. It has zero mean and squared n
 \end{proof}
 
 \section{A common centre below three times the rank}\label{sec:all}
-Wu's one-deletion comparison charges an upper neighbour or a single deletion that still covers the family, and its limiting inequalities already overlap at $c=45/16$ (Remark~\ref{rem:limit}). Direct compression of the fair-cube multiplier to one level gives zero, because the difference of two equal-sized sets has even size and the multiplier is odd under complementation. We retain the upper neighbours, count the pairs of deletions that still cover the \emph{whole} selection, and choose a fractional binomial moment compatible with the resulting diversity bound.
+Wu's one-deletion comparison charges an upper neighbour or a single deletion that still covers the family, and its limiting inequalities already overlap at $c=45/16$ (Remark~\ref{rem:limit}). Direct compression of the fair-cube multiplier to one level gives zero, because the difference of two equal-sized sets has even size and the multiplier is odd under complementation. We first establish a two-deletion cover bound reaching $\lceil449r/160\rceil$, whose auxiliary weights and local row counts also drive the sharper bound of Theorem~\ref{th:main} in Section~\ref{sec:sub275}.
 
-\begin{proof}[Proof of Theorem~\ref{th:main}]
+\begin{proposition}[Two-deletion baseline]\label{prop:449}
+Under the hypotheses of Theorem~\ref{th:main}, if $\mu(\D)\ge\lceil449r/160\rceil$, every maximum-weight intersecting subfamily of $\mathcal F$ equals a full maximum-weight star.
+\end{proposition}
+
+\begin{proof}
 Let $c=449/160$, $m=\lceil cr\rceil$, and let $\nu$ denote total rank weight. Fix a maximum selection $\A$, put $N=\nu(\A)>0$, choose $x$ maximizing $\nu(\A_x)$, and put $t=1-\nu(\A_x)/N$. At $r=1$ the claim is immediate. A noncentred intersecting family at $r=2$ consists of the three edges of a triangle, whereas a six-point facet gives five edges through a vertex. Assume $r\ge3$ and $t>0$. There are no selected singletons. Every admitted face meeting all of $\A$ is selected by positivity.
 
 \smallskip\noindent\emph{The auxiliary weights.}
@@ -248,6 +263,173 @@ $t(U+W)(2/3)+(1-t)W(0)\le Y$ has slack $44273/5589000$. The deleted budget
 $t+(t-s)(U+W)(2/3)+s[(1-2u)U+W](1/3)\le2uB$ has slack $52835370301/5309550000000$. The density comparisons follow as above using exponent $323/200$ in place of $8/5$. These are feasible numerical data for the inequalities. Existence of a family realizing the data is a separate question.
 \end{remark}
 
+\section{Finite-simplex lex comparison and the \texorpdfstring{$549r/200$}{549r/200} bound}\label{sec:sub275}
+The two-deletion scalar budgets of Section~\ref{sec:all} hit a hard wall above $2.75625$ even when extended to arbitrary deletion depth and coupled with the sharp product-measure comparison at every bias (Proposition~\ref{prop:depth}). To cross that barrier and prove Theorem~\ref{th:main}, we replace the binomial moment with a sharp comparison between an arbitrary hereditary level and a lexicographic segment of a finite simplex, delete a second vertex of the actual host to control individual coordinate influences, and convert those influence bounds into probability growth across biases via a biased Fourier inequality strengthened by a negative-correlation coupling on pivotal events.
+
+\subsection{A sharp comparison with a finite simplex}
+Order a uniform level so that the set containing the first coordinate of disagreement comes first. Write $\mu_p$ for the $p$-biased product measure on the Boolean cube, and $\operatorname{Hit}(X)$ for the family of sets meeting every member of $X$.
+
+\begin{lemma}[Hereditary lex comparison]\label{lem:lex}
+Suppose that $K$ is a finite hereditary family with minimum facet size at least $b$, $0\le a\le b$, and $X\subseteq K^{(a)}$ occupies fraction $v$ of $K^{(a)}$. On a $b$-point simplex let $L$ be the first $\lceil v\binom ba\rceil$ $a$-sets in lexicographic order. Then for every $0<p<1$,
+\begin{equation}\label{eq:lex}
+ \mu_p(X^\uparrow)\ge\mu_p(L^\uparrow).
+\end{equation}
+Equivalently, at every bias the hitting probability $\mu_{1-p}(\operatorname{Hit}(X))$ is at most that for $L$.
+\end{lemma}
+\begin{proof}
+We prove the hitting assertion by induction on $b$. Empty selections and $a=0$ are immediate; at $a=b$, a single selected $b$-face already bounds the hitting probability by that of the unique virtual $b$-face. For $0<a<b$, choose a coordinate of positive ambient incidence $q\le a/b$ whose incidence in $X$ is at least $q$. Its conditional selected densities $v_1\ge v_0$ in the link and deletion satisfy
+\[
+ v=qv_1+(1-q)v_0\le(a/b)v_1+(1-a/b)v_0.
+\]
+Both branch levels exist since $0<a<b$. On $b-1$ virtual labels take the initial lex segments $L_1,L_0$ of sizes $\lceil v_1\binom{b-1}{a-1}\rceil$ and $\lceil v_0\binom{b-1}{a}\rceil$. Counting inclusion pairs between levels shows that the upper shadow of $L_1$ is an initial segment of normalized density at least that of $L_1$, so it contains $L_0$ even after integer rounding.
+
+Adjoining a new label to $L_1$ and taking the union with $L_0$ gives an $a$-family $M$ on $b$ labels of size at least $\lceil v\binom ba\rceil$. A random set omitting the new label hits $M$ precisely when it hits $L_1$, and one containing the new label hits $M$ when its remaining coordinates hit $L_0$; in $K$, the analogous conditions are necessary. Induction and the common Bernoulli branch probabilities bound the hitting probability of $X$ by that of $M$. By Kruskal--Katona applied to complements in reversed coordinate order, a lex segment minimizes every upper-shadow level among $a$-families of fixed size on a $b$-simplex, so its hitting probability is largest. Truncating $M$ to size $\lceil v\binom ba\rceil$ can only increase its hitting probability, and complementation turns hitting into failure of $X^\uparrow$ at bias $1-p$.
+\end{proof}
+
+Increasing the guaranteed rank from $a$ to $a'\le b$ only weakens \eqref{eq:lex}: the $a'$-shadow of $L$ has density at least $v$ while its upward closure lies inside $L^\uparrow$. We also use the product-to-product comparison of Ellis, Keller and Lifshitz~\cite[Corollary~5.11]{ekl}: in containing-first order on cube words, if an increasing event has mass at least that of a lex cylinder at bias $w$, it dominates the same cylinder at every higher bias.
+
+\subsection{Noncover exchanges, second deletions and pivotal Fourier growth}
+Keep the normalized setup of Section~\ref{sec:all} with $t>0$ and $m\ge2r+1$. Maximality of the total weight strengthens the noncover exchange count by one unit.
+
+\begin{lemma}[Exchange at a noncover]\label{lem:noncover}
+If $m\ge2r+1$ and $T$ is a nonempty noncover of size at most $r-1$, then the intersection of all selected witnesses disjoint from $T$ has size at most $r-1$.
+\end{lemma}
+\begin{proof}
+Otherwise there is a unique selected witness $W$ disjoint from $T$, and $|W|=r$. A facet through $T$ provides at least $\binom{m-|T|-r}{r-|T|}\ge2$ distinct $r$-faces containing $T$ and avoiding $W$. They intersect one another and every selected member other than $W$, so replacing $W$ by these faces strictly increases total weight at rank $r$.
+\end{proof}
+
+Consequently, in a host $K$ obtained by deleting $d\in\{0,1,2\}$ vertices (minimum facet size $b=m-d$), each bad single deletion leaves a base with at most $r-1$ selected completion labels, leaving at least $b-n-r+1$ missing neighbours in the same row; similarly, at a good deletion $T=X-y$ with bad sub-base $T-a$, at most $r-2$ completions $T+z$ make $(T-a)+z$ a cover. Repeating the Cauchy--Schwarz and double-deletion counts of Section~\ref{sec:all} yields the strengthened row lower bound
+\begin{equation}\label{eq:row2}
+ \min_{0\le g\le1}\left\{\frac{\omega A}{1-v+vg}+p_1g+p_2\max(0,g-\sigma g(1-g))\right\},
+\end{equation}
+where $n=\ell-i\ge2$, $A=(b-n-1)/(n+1)$, $p_1=n/(b-\ell+1)$, $p_2=p_1(n-1)/(b-\ell+2)$, and now
+\[
+ v=\min\!\left\{\frac12,\frac{n(b-n-r+1)}{(n+1)(b-n-1)}\right\},\qquad
+ \sigma=\frac{n}{n-1}\left(1-\frac{r-2}{b-n}\right)^{-1}.
+\]
+For $n\in\{0,1\}$ the unrefined bound $\omega A$ applies. As in Section~\ref{sec:all}, let $h_*$ bound \eqref{eq:row2} at $\omega=1$ in row zero of $\D$, giving $t\le T=Y_{m,r}/h_*$. For deletion depths $d\in\{1,2\}$, let $h_d$ bound both rows at $\omega=1$ and let $h'_d$ bound row one at $\omega=1/4$; put $B_d=1+Y_{m-d,r}$, and set $Q_d=\max\{0,4(h_d-h'_d)/3\}$ when the fair probability is at most $3/8$ (and $Q_d=h_d$ otherwise).
+
+Write $\delta_i=\nu(\D_x\cap\D_i)/N\le1-z$, $C=1-\delta_i$, $s_i=\nu(\A_i\setminus\D_x)/N$, $z=(m-r)/(m-1)$ and $\rho=(r-1)/(m-2)$. For a deletion $D$ of $x$ and possibly one further vertex, with surviving selected weight $v_D N$ and monotone event $G_D$ (the restriction of $G=F^\uparrow$ to the zero section of the second deleted vertex), Lemma~\ref{lem:cube} and \eqref{eq:row2} give
+\begin{equation}\label{eq:sec-fair}
+ \mu_{1/2}(G_D)\ge\frac{(1+h_d)v_D}{2\max_j\{B_d(1-\delta_j)+Q_d S(\delta_j)\}},
+\end{equation}
+where $S(\delta_j)$ bounds $s_j$ from above, $v_D=t$ for $d=1$, and $v_D=t-s_i$ for $d=2$.
+
+Now work in $\D-x$ with sections $G_0^i,G_1^i$ of $G$. For a guaranteed slice $(b,a)$, let $H_{b,a}(e,w)$ denote the $w$-biased hitting probability of the virtual lex family of density at least $1-e$ in Lemma~\ref{lem:lex}, and let $C_{b,a}(e)$ bound the density of a blue selection crossing a red selection of density at least $1-e$, obtained by bounding the blue upward fair mass by $H_{b,a}(e,1/2)$ and inverting Lemma~\ref{lem:lex}. Then $\mu_w(G)\le H_{m-1,r-1}(t,w)$ and $s_i\le C\,C_{m-2,r-1}(t/C)$. Moreover, if \eqref{eq:sec-fair} gives $\mu_{1/2}(G_0^i)\ge l_i$, let $e_i^0$ be a conservative lower bound on the missing fraction needed for $H_{m-2,r-1}(e_i^0,1/2)\ge l_i$. Because $G_0^i$ hits the double-star tails through $x,i$ (of rank at most $r-2\le r-1$), the selected double-star weight is at most $\delta_i(1-e_i^0)$, forcing the exclusive red row through $x$ to have missing fraction at most
+\begin{equation}\label{eq:sec-inf}
+ e_i=\min\!\big(1,(t-\delta_i e_i^0)/C\big),
+\end{equation}
+which sharpens both $s_i\le C\,C_{m-2,r-1}(e_i)$ and $\mu_w(G_1^i)\le H_{m-2,r-1}(e_i,w)$ iteratively.
+
+\begin{lemma}[Pivotal-spectrum differential inequality]\label{lem:pivotal}
+Let $G$ be an increasing Boolean event, $f(w)=\mu_w(G)$, and $I_i(w)=\mu_w(G_1^i)-\mu_w(G_0^i)$. For every $w\in[1/2,1)$, with $I=\max_i I_i(w)$,
+\begin{equation}\label{eq:pivotal}
+ f'(w)\ge\frac{2f(w)(1-f(w))}{w(1-w)\big[1+I-\tfrac{w}{3}\big(1-\tfrac{I}{1-w}\big)_+\big]}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $g$ be any Boolean indicator of $w$-biased mass $v$ and $W_k(g)$ its squared Fourier weight at degree $k$ in the $w$-biased orthonormal basis. Couple two $\operatorname{Ber}(w)$ bits with joint probabilities $0,1-w,1-w,2w-1$ on $00,01,10,11$, giving correlation $-a$ where $a=(1-w)/w\in(0,1]$. Taking independent copies across coordinates gives
+\[
+ 0\le\E[g(X)g(Y)]=v^2+\sum_{k\ge1}(-a)^k W_k(g)\le v^2-aW_1(g)+a^2 W_{\ge2}(g).
+\]
+Since $W_1(g)+W_{\ge2}(g)=v(1-v)$, rearranging gives $W_{\ge2}(g)\ge wv(1-v/(1-w))_+$.
+
+Apply this to the pivotal indicators $g_i=1_{G_1^i}-1_{G_0^i}$, which have mass $v_i=I_i(w)$ by monotonicity. Every nonconstant Fourier coefficient of $1_G$ on $S$ appears for each $i\in S$ in the degree-$(|S|-1)$ coefficients of $g_i$ divided in square by $w(1-w)$, so
+\[
+ \frac{f(1-f)}{w(1-w)}=\sum_i\sum_{k\ge0}\frac{W_k(g_i)}{k+1}
+ \le\sum_i\left(\frac{v_i(1+v_i)}{2}-\frac{W_{\ge2}(g_i)}{6}\right).
+\]
+Substituting the lower bound on $W_{\ge2}(g_i)$ and using that $1+v_i-\frac{w}{3}(1-\frac{v_i}{1-w})_+$ increases in $v_i\in[0,1]$, together with $\sum_i v_i=f'(w)$, proves \eqref{eq:pivotal}.
+\end{proof}
+
+On a bias interval $[p,q]\subset[1/2,1)$ where $L\le f(p)$, $f(q)\le U$, $\mu_p(G_0^i)\ge l'_i$ (obtained by lifting the fair lower bound \eqref{eq:sec-fair} via a rounded-down lex cylinder using~\cite[Corollary~5.11]{ekl}) and $\mu_q(G_1^i)\le u'_i$ (from \eqref{eq:sec-inf} and Lemma~\ref{lem:lex}), the decomposition $f=(1-w)\mu_w(G_0^i)+w\mu_w(G_1^i)$ bounds every influence by
+\[
+ I_i(w)\le\min\big\{(U-l'_i)/p,\ (u'_i-L)/(1-q)\big\}.
+\]
+Clamping the maximum over $i$ to $I\in[0,1]$, concavity of $y(1-y)$ and decrease of $w(1-w)$ on $[p,q]$ turn \eqref{eq:pivotal} into the finite-step lower bound
+\begin{equation}\label{eq:ode-step}
+ f(q)\ge L+(q-p)\frac{2\min\{L(1-L),U(1-U)\}}{p(1-p)\big[1+I-\tfrac{p}{3}\big(1-\tfrac{I}{1-q}\big)_+\big]}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The base ranks $r=1,2$ hold as in Proposition~\ref{prop:449}. For every $r\ge3$, the standalone exact rational program \texttt{verify\_star.py} refutes $t>0$ using outward rounding on the grid $10^{-8}$:
+\begin{itemize}
+\item For singleton ranks $3\le r\le29$, the program evaluates the exact upward-closure mass of the first $k$ uniform $a$-sets on a $b$-simplex recursively using integer counts and exact fractions.
+\item For all larger ranks and unbounded rank blocks $r\in[r_0,r_1]$ (including $r_1=\infty$), it fixes $D=12$ lexicographic coordinates, computes exact lower cumulative probabilities for the $b$-simplex slice via endpoint minima of $1-[1-(1+j-k)s]/[c_0-(d+j)s]$ ($s=1/r$), and adds a certified binomial tail via exact summation ($b\le450$) or tilted mode-and-entropy bounds with Taylor-bounded exponentials.
+\item Row bounds for \eqref{eq:row2} subdivide $y=n/r$ with monotone endpoint substitutions and six tangent anchors in $g$, bounding the binomial prefix with $35$ explicit factors plus a geometric tail.
+\item Near $t=0$ ($t\le36/100$, once $r\ge27$), Wu's quadratic hitting bound \eqref{eq:moment} and $\alpha=2$ directly rule out $t>0$; on the remaining diversity interval $[t_{\min},T]$, adaptive bisection tests the fair bound \eqref{eq:sec-fair}, iterates \eqref{eq:sec-inf} twice, and marches \eqref{eq:ode-step} (refreshing the best certified lex cylinder at each step) across bias steps of width $1/400$ or $1/800$ until $L>U$.
+\end{itemize}
+At $c=549/200=2.745$, this procedure directly certifies 63 finite blocks covering every single rank $3\le r\le14{,}999$ (with only $r=1,2$ handled as elementary base ranks) together with a single infinite block covering all $r\ge15{,}000$. At $c=343/125=2.744$, the same certificate verifies the infinite block $r\ge200{,}000$. Hence $t=0$, and positivity of the weights forces every optimum to be a full maximum-weight star.
+\end{proof}
+
+\begin{proposition}[Arbitrary-depth single-deletion scalar limit]\label{prop:depth}
+In the top-rank limit $m/r\to c\in[5/2,14/5]$ of the single-deletion-host model, counting $j$-point deletions leaving a global cover gives the least recursive sequence $f_j=\prod_{i=1}^j[1-(1-g)v^{1-i}]_+$ ($v=(c-2)/(c-1)$, $p=1/(c-1)$). Since $f_3=0$ on $g\le1-v^2$ and the two-deletion cost $\omega U(g)+pg+p^2 f_2(g)$ has strictly positive derivative at $1-v^2$ for every $0\le\omega\le1$, the limiting row minimum is unchanged across all deletion depths $2,3,4,\ldots$. Moreover, even under the sharp lexicographic product comparison at every bias, the limiting scalar budgets remain feasible at $c=441/160=2.75625$ (via the $5$-bit lex event of $11$ words with $g=5/8$) and become infeasible by $c=1103/400=2.7575$.
+\end{proposition}
+\begin{proof}
+For $j\ge3$, conditioning on $j-2$ deleted labels whose residual is a cover reduces the removable positions in that link to $n-j+2$ while retaining $b-n$ completions; double-counting ordered deletions gives
+\[
+ \frac{f_j}{f_{j-1}}\ge\left[1-\frac{n-j+2}{n-j+1}\cdot\frac{1-f_{j-1}/f_{j-2}}{1-(r-2)/(b-n)}\right]_+,
+\]
+which tends to $[1-(1-f_{j-1}/f_{j-2})/v]_+$ and iterates to the stated formula. At $g=1-v^2$ we have $v\le4/9$, $p\ge5/9$, and $c-1\le9/5$, so $p+p^2(1+1/v-2v)-\omega(c-1)v/(1-v^3)^2>0$. The exact rational slacks at $441/160$ (exceeding $55/10^6$ and $1690/10^6$) and the $531$-strip $15$-bit lex upper certificate at $1103/400$ (covering all component ranks $y=\lim\ell/r$) are certified by \texttt{verify\_limits.py}.
+\end{proof}
+
+\section{Five-sets at thirteen and below}\label{sec:five}
+We now prove Theorem~\ref{th:five}, improving the general threshold $\lceil549\cdot5/200\rceil=14$ at rank five down to $13$ and analysing the remaining regime $\mu\in\{10,11,12\}$.
+
+\subsection{The strict weighted theorem at thirteen}
+Return to \eqref{eq:cube} in the original host $\D$ with $m=13$ and maximizing label $j$, letting $t'\ge t$ be the selected mass missing $j$ divided by $N$. At admitted rank $\ell\in J$, let $V_\ell,L_\ell$ be the weighted selected and ambient masses through $j$ divided by $N$, and $e_\ell=L_\ell-V_\ell$, so $\sum_\ell V_\ell=1-t'$ and $\sum_\ell e_\ell\le t'$.
+
+In row zero, the tangent to $1/(1-v+vg)$ at $g=1$ gives $\min\{A(1+v),A+p_1\}\ge h=31/18$ for every $1\le\ell\le5$ (with $A,v,p_1$ from \eqref{eq:row2} at $b=13,i=0$, valid also at $n=1$). In row one ($n=\ell-1$, $p_\ell=n/(14-\ell)$), Lemma~\ref{lem:noncover} implies that each bad base one step below $\ell$ has at least $13-n$ completions in the row, at most four of which are selected; the ratio of selected to missing completions is at most $K_\ell=4/(9-n)$, and each missing face is counted at most $n$ times. Dividing by $14-\ell$ gives cover weight at least $p_\ell(V_\ell-K_\ell e_\ell)$ (zero for $\ell=1$). Cancelling the through-row upper shadows in \eqref{eq:cube} using $2u\le1$ and $\sum_\ell L_\ell\le1$ yields
+\begin{equation}\label{eq:r5-13}
+ ht'+\sum_\ell(p_\ell-Y_{13,\ell})V_\ell\le\sum_\ell(Y_{13,\ell}+p_\ell K_\ell)e_\ell.
+\end{equation}
+With $p=4/9$, $Y=299/495$, and $K=4/5$, direct rational evaluation checks $p_\ell-Y_{13,\ell}\ge p-Y$ and $Y_{13,\ell}+p_\ell K_\ell\le Y+pK$ for all $1\le\ell\le5$. Summing gives
+\[
+ t\le t'\le\frac{Y-p}{h-p(1+K)}=\frac{158}{913}.
+\]
+On the other hand, $(4/11)^5\le(7/11)^{11}$ makes $\beta=11/5$ admissible in \eqref{eq:cross}, and summing $s_i$ over a selected face missing $x$ forces $t\ge(2/3)5^{-5/6}>158/913$, a contradiction. Thus $t=0$ and every optimum is a full maximum-weight star.
+
+\subsection{Covering-number structure at twelve}
+Now restrict to the uniform fifth level with $m=12$ and suppose $t>0$. The off-row constants $A=1,v=5/12,p_1=5/8$ give lower cost $h=540/343$ via the tangent at $g=14/25$. In row one, \eqref{eq:r5-13} holds with $p=1/2,K=1,Y=116/165$, giving $t\le(Y-1/2)/(h-1)=22981/65010$. At a most popular selected vertex $x$, the through-row count yields at least $4(1-2t)N$ incidences between selected faces and ambient four-covers through $x$. By successive link incidence bounds from a star of size at most $N$, any four-set has at most $(4/11)(3/10)(2/9)N=4N/165$ fifth-level extensions. Hence the number of distinct ambient four-covers through $x$ is at least
+\[
+ \lceil165(1-2t)\rceil\ge49.
+\]
+Each such four-cover lies in a facet of size at least $12$ and therefore has at least eight selected extensions. In particular, $\tau(\A)\le4$, excluding covering number five for any noncentred global maximum.
+
+If $\tau(\A)=4$, put $\mathcal B=\A_{\bar x}$. Then $\tau(\mathcal B)\ge3$, and the $49$ exterior triples $T-x$ from the four-covers through $x$ all hit $\mathcal B$, so $\tau(\mathcal B)=3$. For any exterior label $v$, the pairs completing $v$ to such an exterior triple are two-covers of the intersecting $5$-family $\mathcal B_{\bar v}$ (which has no common point). Fixing an edge $E\in\mathcal B_{\bar v}$ and an avoiding edge for each $a\in E$ shows that if $j$ two-covers lie inside $E$, there are at most $\min(20+j,25-j)\le22$ two-covers in total. Thus every vertex lies in at most $22$ exterior triples, so no two labels can hit all $49$ of them. Furthermore, the exact transversal theorem of Furuya and Takatou~\cite{ft} bounds the number of three-covers of $\mathcal B$ by $76$, with equality only for their $6$-edge cyclic family on three disjoint $4$-blocks $D_0=\{0,1,2,3\}$, $D_1=\{4,5,6,7\}$, $D_2=\{8,9,10,11\}$ whose edges combine each $D_i$ with either of the first two labels of $D_{i+1\bmod3}$. Since $76$ exterior triples give $t\ge(165-76)/330$ while six edges with $N\ge\binom{11}{4}=330$ give $t\le6/330$, the number of exterior triples lies between $49$ and $75$, forcing $t\ge(165-75)/330=3/11$ and $|\mathcal B|=tN\ge90$.
+
+In addition, let $\mathcal K$ consist of all exterior four-sets having at least six distinct one-point extensions in $\mathcal B$. Every member of $\mathcal B$ hits every member of $\mathcal K$, so $\mathcal K$ is intersecting and every exterior triple above hits $\mathcal K$. Since an intersecting $4$-family with covering number at least three has at most $36$ three-covers~\cite{cfmt}, we must have $\tau(\mathcal K)\le2$. On the other hand, in the $6$-edge cyclic family above, the four-set $C=\{4,5,7,9\}$ hits all six edges and meets $63$ of its $76$ three-covers; adjoining arbitrarily many edges $C+y$ on fresh labels yields arbitrarily large intersecting $5$-families with $\tau=3$ and $63$ three-covers having no two-cover, showing that ambient star constraints are necessary to close $\mu=12$.
+
+\subsection{Bounds on \texorpdfstring{$m(5)$}{m(5)}, host overlaps and trace certificates}
+\begin{proposition}\label{prop:m5}
+Every intersecting $5$-uniform family $\A$ of covering number five satisfies $234\le m(5)\le1506$.
+\end{proposition}
+\begin{proof}
+For the lower bound, start from the $6$-edge cyclic family on $D_0,D_1,D_2$ defined above, which has $76$ three-transversals, and adjoin each edge of a disjoint triangle to every transversal; this gives $6+3\cdot76=234$ edges of covering number five~\cite{mm} (verified directly by \texttt{verify\_rank5.py}).
+
+For the upper bound, fixing any edge $E$ and branching on an avoiding witness for each partial extension outside $E$ gives at most $4^{5-|S|}$ edges with nonempty trace $S\subseteq E$, already yielding $|\A|\le\sum_{S\neq\varnothing}4^{5-|S|}=5^5-4^5=2101$. To sharpen this, every pair $u,v$ has degree $d(u,v)\le76$ because the family avoiding $u,v$ has covering number at least three~\cite{ft}. For any vertex $x$ and an edge $E$ missing $x$, at most $5\cdot4^3=320$ edges through $x$ meet $E$ in one point, while every other edge through $x$ meets $E$ in at least two points; hence $2d(x)\le\sum_{y\in E}d(x,y)+320\le5\cdot76+320=700$, giving $d(x)\le350$. If some pair attains $76$, its avoiding family is the unique $6$-edge extremizer~\cite{ft}, whence $|\A|\le350+350-76+6=630$. Otherwise every pair has degree at most $75$, giving $2d(x)\le5\cdot75+320=695$ and thus $d(x)\le347$. Fixing an edge $E$ once more, at most $5\cdot4^4=1280$ edges meet $E$ in one point, every other edge is counted at least twice in $\sum_{x\in E}d(x)$, and $E$ itself is counted five times, so $2|\A|\le\sum_{x\in E}d(x)+1280-3\le5\cdot347+1280-3=3012$.
+\end{proof}
+
+Choosing one $m$-point subfacet per selected $5$-face and deduplicating yields pairwise-intersecting $m$-hosts. If all pairs meet in $m-1$ points, the hosts either share an $(m-1)$-core or lie inside an $(m+1)$-set, both of which are shifted after relabelling and satisfy weak star optimality by~\cite{borg}. Otherwise two hosts meet in at most $m-2$ points, giving a shared-point star of size at least $H_m=2\binom{m-1}{4}-\binom{m-3}{4}$. With three hosts, either two meet in at most $m-3$ points or a third host adds at least $\binom{m-3}{2}$ star edges through a shared point of an $(m-2)$-overlap pair; with exactly two hosts meeting in $C$ of size $m-2\ge8$, identifying their exterior pairs transports both subfamilies to one $m$-simplex and ordinary EKR on each exterior trace $S\neq\varnothing$ bounds the overlap excess by $\binom{m-1}{4}-\binom{m-3}{4}$, giving weak optimality whenever $|\A|\le J_m=\min\{2\binom{m-1}{4}-\binom{m-4}{4},H_m+\binom{m-3}{2}\}$. Comparing $J_m$ against Frankl and Wang's complete-ground bound $F(n)=\binom{n-1}{4}-\binom{n-5}{4}-\binom{n-6}{4}+\binom{n-10}{4}+\binom{n-7}{2}+3$ for $\tau\ge3$~\cite[Theorem~1.9]{fw} yields Table~\ref{tab:r5-hosts}.
+
+\begin{table}[ht]
+\centering
+\caption{Fifth-level host-overlap thresholds and sufficient support sizes for weak optimality.}
+\label{tab:r5-hosts}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & $\binom{m-1}{4}$ & $H_m$ & $J_m$ & Sufficient support size \\
+\midrule
+10 & 126 & 217 & 237 & $\le 11$ labels \\
+11 & 210 & 350 & 378 & $\le 12$ labels \\
+12 & 330 & 534 & 570 & $\le 14$ labels \\
+13 & 495 & 780 & 825 & $\le 15$ labels \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, on $q\in\{7,8,9\}$ marked labels, the exchange inequalities $(m-5-|V|+|P|)h_V(P)\le(6-|P|)h_V(P-i)$ and $\sum_T|T|f_T\le q\Delta_5$ (certified by explicit rational LP duals in \texttt{verify\_traces.py}) prove $|\A|/\Delta_5\le1,3/5,1$ at $m=10$ and $\le5/6,2/5,3/4$ at $m=11$ whenever every selected fifth-level face has a winning trace among: (i) the supersets of a Fano line on $7$ labels, (ii) sets of size at least $5$ or cyclic translates of $\{0,1,2,4\}\pmod8$ on $8$ labels, or (iii) sets meeting at least two of three disjoint triples in at least two points each on $9$ labels. On the $10$-point simplex, selecting the $126$ five-sets meeting a fixed $5$-set in at least three points gives a noncentred equality witness at $\mu=10$, while on nine points all $126$ five-sets intersect against a star of size $70$.
+
 \section{Four-sets at nine and eight}\label{sec:four}
 For this section $\Delta=\Delta_4$ unless rank weights are specified. At nine we first prove that a putative nonstar optimum of covering number three must have at least 111 members. This leaves enough room to distinguish a triple with many extensions from a triple with only four. At eight, where a nonstar can already attain equality on a simplex, we seek a bound on the size of a \emph{strict violation}.
 
@@ -292,7 +474,7 @@ For nonempty $\K$, an edge covers $\K$, so $\tau(\K)\le3$. Three possibilities n
 \item If $\tau(\K)=2$ and no hitting pair is contained in a heavy triple, Lemma~\ref{lem:exceptions} gives the strict bound at nine and the weak bound at eight.
 \item Otherwise there is a heavy triple $\{x,y,z\}$ with $\{x,y\}$ hitting all of $\K$. For $\tau(\K)=1$ take a common label and any other label on one of its triples. At nine Lemma~\ref{lem:spanned} forces $\Delta\le110$ if $|\I|\ge\Delta$, contradicting Lemma~\ref{lem:host9}.
 \end{enumerate}
-Together with the one-, two- and four-cover cases this proves the strict uniform result. At eight any strict violation has $\tau(\I)=3$. By Lemma~\ref{lem:host8} it has $\Delta\ge75$ and at least twelve selected labels. In the surviving cases there is a minimum cover $C=\{x,y,z\}$ with $\{x,y\}$ meeting every heavy triple, also when there are none. Appendix~\ref{app:upper} gives $|\I|\le235$ and the pure realization on at most 141 labels. The resulting finite range has not been exhausted.
+Together with the one-, two- and four-cover cases this proves the strict uniform result. At eight any strict violation has $\tau(\I)=3$. By Lemma~\ref{lem:host8} it has $\Delta\ge75$ and at least twelve selected labels. In the surviving cases there is a minimum cover $C=\{x,y,z\}$ with $\{x,y\}$ meeting every heavy triple, also when there are none. Appendix~\ref{app:upper} gives $|\I|\le235$ and the pure realization on at most 141 labels. The remaining finite range is settled in the companion paper~\cite{rankfour}.
 
 \subsection{Rank weights and equality on a simplex}
 For a mixed selection of covering number three there are no singletons or pairs. Write $T$ for its selected triples. Each pair has degree at most four in $T$, by taking a selected member avoiding the pair. If $T$ has a common vertex, a member missing it gives $|T|\le4\cdot4=16$. If $\tau(T)=2$, take a hitting pair $x,y$. At most four triples contain both. A $y$-only triple uses two exterior points that meet every $x$-only tail, so each exclusive row has at most eight triples. Hence $|T|\le20$. For $\tau(T)=3$, the seven-point support argument in Appendix~\ref{app:boards} and simplex EKR give $|T|\le15$. These bounds also allow $T=\varnothing$.
@@ -622,7 +804,7 @@ A board with at most ten candidates already gives a sum at most 20. For each ter
 For $\tau(T)=1,2$ enumerate the integers in the bounds just proved: $1\le e\le12,17$, respectively, $0\le c$ up to the applicable pair bound, and $1\le b\le3(e+c-1)$. Take the largest integer $D$ satisfying \eqref{eq:integers} and require $D+1\ge2b+c+e$. The maxima for $N$ are respectively $232$ and $235$, attained in this relaxation at $(e,c,b)=(12,16,22)$ and $(17,9,18)$. Binary search using integer powers suffices. In particular $\Delta\le234$. Choose an eight-point host for each member, keeping the union of their downsets. The new host is pure, retains the violation and has no larger stars. Every chosen host meets $C$. Each neighbour of a point in $C$ that shares a facet with it occurs in at least $\binom62=15$ four-faces with that point. Summing pair degrees at one point counts three times its four-degree. Thus the three closed neighbourhoods cover the ground using at most $3(1+\lfloor3\cdot234/15\rfloor)=141$ labels.
 
 \section*{Computational verification}
-The general exchange, probability, exterior-algebra and semidefinite arguments are analytic. The accompanying exact-arithmetic programs check the finite scalar separations and the interval bounds used for the infinite range, the small-support classifications and their dual multipliers, the five-defect exposure and the final integer maximization. The latter counts bound all possible violations; they do not enumerate the hereditary hosts in the remaining interval. The spectral identities are proved above. The supplied finite spectral calculations illustrate them on explicit instances. The earlier nonflag spectral certificate is available separately with~\cite{spectral}.
+The general exchange, probability, biased-Fourier, exterior-algebra and semidefinite arguments are analytic. The accompanying 27 exact-arithmetic programs (run via \texttt{verify\_all.py} under both \texttt{python3 -I -B} and \texttt{python3 -O}, with zero bare assertions) check the finite-simplex lex interval certificates at $549/200$ and $343/125$, the arbitrary-depth scalar limit $[441/160,1103/400]$, the two-deletion baseline at $449/160$, the rank-five inequalities and trace duals, the rank-four small-support classifications and their dual multipliers, the five-defect exposure and the final integer maximization. The spectral identities are proved above. The supplied finite spectral calculations illustrate them on explicit instances. The earlier nonflag spectral certificate is available separately with~\cite{spectral}.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -632,26 +814,36 @@ Peiwei Wu and Qian Peng conceived the research program, posed the problem, direc
 P. Borg, \paperlink{10.1112/jlms/jdn062}{Extremal $t$-intersecting sub-families of hereditary families}, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), no.~1, 167--185.
 \bibitem{cll}
 F. Chang, H. Liu and M. Liu, A proof of Chv\'atal's conjecture via a sharp correlation inequality, \arx{2609.19123} (2026).
+\bibitem{cfmt}
+S. Chiba, M. Furuya, R. Matsubara and M. Takatou, \paperlink{10.3836/tjm/1342701352}{Covers in 4-uniform intersecting families with covering number three}, \emph{Tokyo J. Math.} \textbf{35} (2012), no.~1, 241--251.
 \bibitem{eff}
 D. Ellis, Y. Filmus and E. Friedgut, Chv\'atal's conjecture: a proof from The Book, \arx{2609.28404} (2026).
+\bibitem{ekl}
+D. Ellis, N. Keller and N. Lifshitz, \paperlink{10.1016/j.jcta.2018.12.001}{On a biased edge isoperimetric inequality for the discrete cube}, \emph{J. Combin. Theory Ser. A} \textbf{163} (2019), 118--162.
 \bibitem{ekr}
 P. Erd\H{o}s, C. Ko and R. Rado, \paperlink{10.1093/qmath/12.1.313}{Intersection theorems for systems of finite sets}, \emph{Quart. J. Math. Oxford} (2) \textbf{12} (1961), no.~1, 313--320.
 \bibitem{fw}
 P. Frankl and J. Wang, Intersecting families with covering number three II, \arx{2605.08603} (2026).
 \bibitem{fwyz}
 P. Frankl, J. Wang, Y. Yang and Y. Zhang, The maximum size of intersecting $k$-graphs with covering number $k$, \arx{2610.37315} (2026).
+\bibitem{ft}
+M. Furuya and M. Takatou, \href{https://ajc.maths.uq.edu.au/pdf/55/ajc_v55_p249.pdf}{Covers in 5-uniform intersecting families with covering number three}, \emph{Australas. J. Combin.} \textbf{55} (2013), 249--262.
 \bibitem{ht}
 F. Holroyd and J. Talbot, \paperlink{10.1016/j.disc.2004.08.028}{Graphs with the Erd\H{o}s--Ko--Rado property}, \emph{Discrete Math.} \textbf{293} (2005), no.~1--3, 165--176.
 \bibitem{lfw}
 L. Lin, P. Frankl and H. Wu, On the product of cross-intersecting families with maximal covering number, \arx{2606.01817} (2026).
 \bibitem{lovasz}
 L. Lov\'asz, \paperlink{10.1109/TIT.1979.1055985}{On the Shannon capacity of a graph}, \emph{IEEE Trans. Inform. Theory} \textbf{25} (1979), no.~1, 1--7.
+\bibitem{mm}
+K. Majumder and S. Mukherjee, \paperlink{10.1016/j.jcta.2018.02.001}{A note on a series of families constructed over the cyclic graph}, \emph{J. Combin. Theory Ser. A} \textbf{157} (2018), 41--48.
 \bibitem{linear}
 Q. Peng and P. Wu, \paperlink{10.5281/zenodo.25036498}{A universal linear threshold for hereditary Erd\H{o}s--Ko--Rado theorems}, preprint (2026).
 \bibitem{exterior}
 Q. Peng and P. Wu, \paperlink{10.5281/zenodo.25021477}{Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd--Talbot conjecture}, preprint (2026).
 \bibitem{trace}
 Q. Peng and P. Wu, \paperlink{10.5281/zenodo.25019793}{Uniform trace inequalities and the Holroyd--Talbot conjecture for split, simplicial, and pendant graphs}, preprint (2026).
+\bibitem{rankfour}
+Q. Peng and P. Wu, \paperlink{10.5281/zenodo.25064788}{The rank-four endpoint of the Borg and Holroyd--Talbot conjectures}, preprint (2026).
 \bibitem{spectral}
 P. Wu and Q. Peng, \paperlink{10.5281/zenodo.25054862}{Spectral star bounds on uniform levels of hereditary families}, preprint (2026).
 \bibitem{wu}

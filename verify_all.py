@@ -15,13 +15,17 @@ PROGRAMS = (
     "verify_flag_extensions.py",
     "verify_flow.py",
     "verify_hosting.py",
+    "verify_limits.py",
     "verify_mixed.py",
+    "verify_rank5.py",
     "verify_rank_four_weights.py",
     "verify_residual.py",
     "verify_seven_core.py",
     "verify_six_core.py",
     "verify_small_endpoint.py",
     "verify_spanned.py",
+    "verify_star.py",
+    "verify_traces.py",
     "verify_triple_kernels.py",
     "verify_two_deletions.py",
     "verify_two_limit.py",
@@ -42,7 +46,14 @@ def main():
     for program in PROGRAMS:
         print("Running " + program, flush=True)
         subprocess.run([sys.executable, *flags, str(directory / program)], cwd=root, check=True)
-    print("PASS: all {} standalone verifiers (optimization level {}).".format(
+    print("Running verify_star.py --coefficient 343/125 --block 200000 0", flush=True)
+    subprocess.run(
+        [sys.executable, *flags, str(directory / "verify_star.py"),
+         "--coefficient", "343/125", "--block", "200000", "0"],
+        cwd=root,
+        check=True,
+    )
+    print("PASS: all {} standalone verifiers and large-rank 343/125 block (optimization level {}).".format(
         len(PROGRAMS), sys.flags.optimize))
 
 

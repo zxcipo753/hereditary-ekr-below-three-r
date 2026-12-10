@@ -2,7 +2,7 @@
 
 **Peiwei Wu and Qian Peng** · December 11, 2026
 
-**Concept DOI** · [10.5281/zenodo.25061464](https://doi.org/10.5281/zenodo.25061464)
+**Version DOI (`v2.0.0`)** · [10.5281/zenodo.25068121](https://doi.org/10.5281/zenodo.25068121) · **Concept DOI** · [10.5281/zenodo.25061464](https://doi.org/10.5281/zenodo.25061464)
 
 [Manuscript (PDF)](hereditary_ekr_below_three_r.pdf) · [LaTeX source](hereditary_ekr_below_three_r.tex)
 

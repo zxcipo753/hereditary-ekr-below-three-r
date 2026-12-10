@@ -2,6 +2,8 @@
 
 **Peiwei Wu and Qian Peng** · December 11, 2026
 
+**Version DOI** · [10.5281/zenodo.25061465](https://doi.org/10.5281/zenodo.25061465)
+
 [Manuscript (PDF)](hereditary_ekr_below_three_r.pdf) · [LaTeX source](hereditary_ekr_below_three_r.tex)
 
 Let $\mu$ be the smallest facet size of a finite hereditary family. If $\mu\ge\lceil449r/160\rceil$, every maximum-weight intersecting subfamily of the admitted levels is a full maximum star. The weights may be arbitrary positive constants on the ranks, and $r$ is the highest admitted rank. The theorem gives one fractional centre for the rank counts of each intersecting selection, and applies directly to independent sets of graphs.

@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Intersecting levels of hereditary families below three times the rank",
+    "publication_date": "2026-12-11",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>Let μ be the smallest facet size of a finite hereditary family. If μ ≥ ⌈449r/160⌉, every maximum-weight intersecting subfamily of levels of maximum rank r is a full maximum star, for arbitrary positive weights on the admitted ranks. This gives a common fractional centre for the rank counts of an intersecting family and a uniform theorem for independent sets of graphs.</p><p>At rank four the strict uniform and weighted conclusions hold for μ ≥ 9. The covering-number-four case uses the reported bound m(4) ≤ 64. At μ = 8 any strict uniform violation has covering number three, satisfies 75 ≤ Δ₄ &lt; |I| ≤ 235, and has a pure realization on at most 141 labels. On the eight-point simplex the extremizers choose one member of each complementary pair.</p><p>Fixed-rank and mixed-rank projective trace inequalities give equality of projective packing and the maximum star for dominated-vertex graphs with an independent witness set O of size at least 2r and μ(G) ≥ 2r − 1. At μ ≥ 2r, Lovász theta equals the largest star for block-graph compatibility complexes, a single conflict clique with isolated vertices, and bipartite facet-intersection graphs with overlaps smaller than r.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "Hereditary families"
+      },
+      {
+        "subject": "Erdős–Ko–Rado theorems"
+      },
+      {
+        "subject": "Holroyd–Talbot conjecture"
+      },
+      {
+        "subject": "Intersecting families"
+      },
+      {
+        "subject": "Projective packing"
+      },
+      {
+        "subject": "Lovász theta"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/hereditary-ekr-below-three-r/releases/tag/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementto"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "hereditary_ekr_below_three_r.pdf"
+  }
+}
